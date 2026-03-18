@@ -1,0 +1,31 @@
+.DS_Store
+/.build
+/Packages
+xcuserdata/
+DerivedData/
+.swiftpm/configuration/registries.json
+.swiftpm/xcode/package.xcworkspace/contents.xcworkspacedata
+.netrc
+*.xcuserstate
+*.moved-aside
+*.pbxuser
+*.mode1v3
+*.mode2v3
+*.perspectivev3
+*.swp
+*.tmp
+*.orig
+
+# App packaging
+*.app
+*.dSYM
+*.dSYM.zip
+
+# Local signing artifacts
+*.p12
+*.mobileprovision
+*.cer
+
+# Editor
+.idea/
+.vscode/
