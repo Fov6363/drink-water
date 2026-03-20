@@ -15,6 +15,11 @@ final class ReminderController {
     var nextReminderDate: Date
     var lastDecisionDescription = "等待下一次提醒"
     var lastWaterAt: Date?
+    var drinkStats: DrinkStats {
+        didSet {
+            defaults.saveDrinkStats(drinkStats)
+        }
+    }
 
     private let defaults: UserDefaults
     private let signalProvider: SystemSignalProviding
@@ -32,6 +37,7 @@ final class ReminderController {
         let savedSettings = defaults.loadSettings()
         settings = savedSettings
         nextReminderDate = .now.addingTimeInterval(savedSettings.reminderIntervalMinutes * 60)
+        drinkStats = defaults.loadDrinkStats()
         start()
     }
 
@@ -71,8 +77,10 @@ final class ReminderController {
             lastDecisionDescription = "提醒已弹出"
             panelController.show(
                 message: buildReminderMessage(from: snapshot),
-                actionTitle: "已喝水"
+                actionTitle: "已喝水",
+                drinkStats: drinkStats,
             ) { [weak self] in
+                self?.drinkStats.increment()
                 self?.markDrankWater(now: .now)
             }
             nextReminderDate = now.addingTimeInterval(settings.reminderIntervalMinutes * 60)

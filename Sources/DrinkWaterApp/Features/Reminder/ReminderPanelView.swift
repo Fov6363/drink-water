@@ -3,6 +3,7 @@ import SwiftUI
 struct ReminderPanelView: View {
     let message: String
     let actionTitle: String
+    let drinkStats: DrinkStats
     let onConfirm: () -> Void
     let onDismiss: () -> Void
 
@@ -15,6 +16,13 @@ struct ReminderPanelView: View {
             Text(message)
                 .font(.body)
                 .foregroundStyle(.primary)
+
+            Text("今天已喝水 \(drinkStats.totalDrinkCount) 杯")
+                .font(.body)
+                .foregroundStyle(.secondary)
+            Text("上次喝水 \(drinkStats.lastDrinkAt?.formatted(date: .omitted, time: .shortened) ?? "无")")
+                .font(.body)
+                .foregroundStyle(.secondary)
 
             HStack {
                 Button("稍后") {

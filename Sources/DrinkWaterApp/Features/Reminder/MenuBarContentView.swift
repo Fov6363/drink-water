@@ -17,6 +17,7 @@ struct MenuBarContentView: View {
 
             Divider()
 
+
             Button("立即提醒") {
                 controller.remindNow()
             }

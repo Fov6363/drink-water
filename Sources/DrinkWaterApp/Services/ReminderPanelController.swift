@@ -5,14 +5,14 @@ import SwiftUI
 final class ReminderPanelController {
     private var panel: NSPanel?
 
-    func show(message: String, actionTitle: String, onConfirm: @escaping () -> Void) {
+    func show(message: String, actionTitle: String, drinkStats: DrinkStats, onConfirm: @escaping () -> Void) {
         if panel == nil {
             panel = makePanel()
         }
 
         guard let panel else { return }
 
-        let rootView = ReminderPanelView(message: message, actionTitle: actionTitle, onConfirm: { [weak self] in
+        let rootView = ReminderPanelView(message: message, actionTitle: actionTitle, drinkStats: drinkStats, onConfirm: { [weak self] in
             onConfirm()
             self?.dismiss()
         }, onDismiss: { [weak self] in
